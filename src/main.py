@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 import streamlit as st
-import os
+from pathlib import Path
 
 # --- KONFIGURASI HALAMAN PANEL ---
 st.set_page_config(page_title="Dashboard Regresi Linear", page_icon="📈", layout="wide")
@@ -70,9 +70,9 @@ elif pilihan_modul == "Modul 2: Emisi Kendaraan":
     st.header("Modul 2: Prediksi Emisi CO2 Berdasarkan Ukuran Mesin")
     
     # Pastikan file CSV ada di folder "data" yang sejajar dengan folder "src"
-    filepath = "data/FuelConsumptionCo2.csv" 
+    filepath = Path(__file__).resolve().parents[1] / "data" / "FuelConsumptionCo2.csv"
     
-    if not os.path.exists(filepath):
+    if not filepath.is_file():
         st.error(f"⚠️ File dataset tidak ditemukan di path: `{filepath}`. Pastikan file CSV sudah diunduh dan posisinya benar.")
     else:
         # Membaca Data
